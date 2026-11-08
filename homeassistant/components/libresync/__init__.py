@@ -19,7 +19,7 @@ from homeassistant.helpers import device_registry as dr
 
 from .const import CONNECT_TIMEOUT, DOMAIN, MANUFACTURER, UNSUPPORTED_MODULES
 
-PLATFORMS: list[Platform] = [Platform.MEDIA_PLAYER]
+PLATFORMS: list[Platform] = [Platform.MEDIA_PLAYER, Platform.SELECT]
 
 type LibreSyncConfigEntry = ConfigEntry[LibreSyncClient]
 
