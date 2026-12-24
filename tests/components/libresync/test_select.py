@@ -53,6 +53,14 @@ async def test_select_preset(hass: HomeAssistant, mock_client: MagicMock) -> Non
     mock_client.async_select_eq_preset.assert_awaited_once_with(3)
 
 
+async def test_preset_followed(hass: HomeAssistant, mock_client: MagicMock) -> None:
+    """Test a preset changed in the app is shown, also when changed back."""
+    for preset in (3, 2):
+        push(mock_client, STATE.evolve(eq_preset=preset))
+        await hass.async_block_till_done()
+        assert hass.states.get(ENTITY_ID).state == str(preset)
+
+
 @pytest.mark.parametrize("preset", [None, 0, 7])
 async def test_unknown_preset(
     hass: HomeAssistant, mock_client: MagicMock, preset: int | None
