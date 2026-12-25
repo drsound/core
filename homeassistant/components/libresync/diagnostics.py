@@ -19,13 +19,17 @@ async def async_get_config_entry_diagnostics(
     """Return diagnostics for a config entry.
 
     The library redacts its own part. The UDN stays: it is the entry's
-    identity, and its node part is random, not the hub's MAC.
+    identity, and its node part is random, not the hub's MAC. There is no
+    client to ask when the entry is not loaded.
     """
+    client = getattr(entry, "runtime_data", None)
     return {
         "entry": {
             "title": entry.title,
             "data": async_redact_data(dict(entry.data), TO_REDACT),
             "unique_id": entry.unique_id,
         },
-        "client": async_redact_data(entry.runtime_data.diagnostics(), TO_REDACT_CLIENT),
+        "client": async_redact_data(client.diagnostics(), TO_REDACT_CLIENT)
+        if client is not None
+        else None,
     }
